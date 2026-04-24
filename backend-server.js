@@ -204,6 +204,117 @@ const sampleArticles = [
   { id: 8, title: '前端性能优化实战', text: '从实际项目出发，分享前端性能优化的实用技巧和工具使用...', images: ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Performance%20optimization%20speedometer%2C%20fast%20loading%20concept%2C%20web%20speed&image_size=square'], t_user: { username: '性能控' }, comment_num: 31, like_num: 245 }
 ]
 
+const sampleBooks = [
+  {
+    id: 1,
+    title: '活着',
+    author: '余华',
+    rating: '9.4',
+    views: '12.8万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20literary%20novel%20book%20cover%20design%2C%20minimalist%20style%2C%20warm%20colors%2C%20Huozhe%20To%20Live%20by%20Yu%20Hua&image_size=portrait_4_3',
+    description: '《活着》是作家余华的代表作之一，讲述了农村人福贵悲惨的人生遭遇。'
+  },
+  {
+    id: 2,
+    title: '百年孤独',
+    author: '加西亚·马尔克斯',
+    rating: '9.3',
+    views: '10.5万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=magic%20realism%20literature%20book%20cover%2C%20One%20Hundred%20Years%20of%20Solitude%20style%2C%20butterflies%20and%20flowers%2C%20romantic%20aesthetic&image_size=portrait_4_3',
+    description: '《百年孤独》是魔幻现实主义文学的代表作，描写了布恩迪亚家族七代人的传奇故事。'
+  },
+  {
+    id: 3,
+    title: '三体',
+    author: '刘慈欣',
+    rating: '9.3',
+    views: '18.2万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20science%20fiction%20book%20cover%2C%20The%20Three%20Body%20Problem%20style%2C%20deep%20space%20universe%2C%20stars%20and%20planets%2C%20dark%20mysterious%20atmosphere&image_size=portrait_4_3',
+    description: '《三体》是刘慈欣创作的系列长篇科幻小说，讲述了地球人类文明和三体文明的信息交流。'
+  },
+  {
+    id: 4,
+    title: '平凡的世界',
+    author: '路遥',
+    rating: '9.0',
+    views: '8.7万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20rural%20literature%20book%20cover%2C%20Ordinary%20World%20by%20Lu%20Yao%2C%20Loess%20Plateau%20scenery%2C%20warm%20earth%20tones%2C%20nostalgic%20style&image_size=portrait_4_3',
+    description: '《平凡的世界》以中国70年代中期到80年代中期十年间为背景，展示了普通人在大时代历史进程中所走过的艰难曲折的道路。'
+  },
+  {
+    id: 5,
+    title: '围城',
+    author: '钱钟书',
+    rating: '9.1',
+    views: '9.3万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20modern%20literature%20book%20cover%2C%20Fortress%20Besieged%20by%20Qian%20Zhongshu%2C%20intellectual%20satire%20theme%2C%20elegant%20minimalist%20design%2C%20vintage%20style&image_size=portrait_4_3',
+    description: '《围城》是钱钟书所著的长篇小说，是中国现代文学史上一部风格独特的讽刺小说。'
+  },
+  {
+    id: 6,
+    title: '解忧杂货店',
+    author: '东野圭吾',
+    rating: '8.6',
+    views: '15.1万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20novel%20book%20cover%2C%20Miracles%20of%20the%20Namiya%20General%20Store%20style%2C%20cozy%20grocery%20store%20at%20night%2C%20warm%20lighting%2C%20heartwarming%20vibe&image_size=portrait_4_3',
+    description: '《解忧杂货店》是日本作家东野圭吾写作的长篇小说，讲述了在僻静街道旁的一家杂货店，只要写下烦恼投进店前门卷帘门的投信口，第二天就会在店后的牛奶箱里得到回答。'
+  },
+  {
+    id: 7,
+    title: '红楼梦',
+    author: '曹雪芹',
+    rating: '9.6',
+    views: '25.3万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20classic%20novel%20Dream%20of%20the%20Red%20Chamber%20book%20cover%2C%20traditional%20Chinese%20art%20style%2C%20elegant%20peach%20blossom%20design&image_size=portrait_4_3',
+    description: '《红楼梦》是中国古典四大名著之首，以贾宝玉、林黛玉、薛宝钗的爱情婚姻悲剧为主线，展现了封建社会的全景图。'
+  },
+  {
+    id: 8,
+    title: '白夜行',
+    author: '东野圭吾',
+    rating: '9.2',
+    views: '20.8万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20mystery%20novel%20Journey%20Under%20the%20Midnight%20Sun%20book%20cover%2C%20dark%20mysterious%20atmosphere%2C%20moonlight%20shadow%20design&image_size=portrait_4_3',
+    description: '《白夜行》是日本作家东野圭吾创作的长篇小说，故事围绕着一对有着不同寻常情愫的小学生展开。'
+  },
+  {
+    id: 9,
+    title: '嫌疑人X的献身',
+    author: '东野圭吾',
+    rating: '9.0',
+    views: '18.5万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20mystery%20novel%20The%20Devotion%20of%20Suspect%20X%20book%20cover%2C%20mathematical%20equation%20theme%2C%20dramatic%20mystery%20aesthetic&image_size=portrait_4_3',
+    description: '《嫌疑人X的献身》是日本作家东野圭吾的长篇推理小说，讲述一个数学天才为了帮助一对母女隐藏杀害前夫的罪行，和警方展开了一连串的斗智。'
+  },
+  {
+    id: 10,
+    title: '挪威的森林',
+    author: '村上春树',
+    rating: '8.8',
+    views: '16.2万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20literary%20novel%20Norwegian%20Wood%20book%20cover%2C%20romantic%20melancholic%20style%2C%20forest%20green%20tones%2C%20nostalgic%20aesthetic&image_size=portrait_4_3',
+    description: '《挪威的森林》是日本作家村上春树的一部长篇爱情小说，讲述主角渡边纠缠在情绪不稳定且患有精神疾病的直子和开朗活泼的小林绿子之间的故事。'
+  },
+  {
+    id: 11,
+    title: '追风筝的人',
+    author: '卡勒德·胡赛尼',
+    rating: '8.9',
+    views: '14.7万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=The%20Kite%20Runner%20book%20cover%2C%20Afghanistan%20sky%20with%20flying%20kites%2C%20warm%20sunset%20colors%2C%20emotional%20dramatic%20style&image_size=portrait_4_3',
+    description: '《追风筝的人》是美籍阿富汗作家卡勒德·胡赛尼的第一部长篇小说，以阿富汗的历史为背景，讲述了关于友谊、背叛、赎罪的故事。'
+  },
+  {
+    id: 12,
+    title: '小王子',
+    author: '圣埃克苏佩里',
+    rating: '9.0',
+    views: '22.1万',
+    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=The%20Little%20Prince%20book%20cover%2C%20whimsical%20children%27s%20literature%20style%2C%20stars%20and%20planets%2C%20rose%20flower%2C%20soft%20pastel%20colors&image_size=portrait_4_3',
+    description: '《小王子》是法国作家安托万·德·圣埃克苏佩里于1942年写成的著名儿童文学短篇小说，讲述了来自外星球的小王子与飞行员的故事。'
+  }
+]
+
 app.get('/search', (req, res) => {
   console.log('收到搜索请求:', req.query)
   
@@ -219,26 +330,43 @@ app.get('/search', (req, res) => {
     })
   }
   
-  let results = sampleArticles.filter(article => 
+  let articleResults = sampleArticles.filter(article => 
     article.title.toLowerCase().includes(keyword) ||
     article.text.toLowerCase().includes(keyword) ||
     article.t_user.username.toLowerCase().includes(keyword)
   )
   
-  const total = results.length
-  const startIndex = (page - 1) * limit
-  const endIndex = startIndex + limit
-  const paginatedResults = results.slice(startIndex, endIndex)
+  let bookResults = sampleBooks.filter(book => 
+    book.title.toLowerCase().includes(keyword) ||
+    book.author.toLowerCase().includes(keyword) ||
+    book.description.toLowerCase().includes(keyword)
+  )
+  
+  const articleTotal = articleResults.length
+  const bookTotal = bookResults.length
+  
+  const articleStartIndex = (page - 1) * limit
+  const articleEndIndex = articleStartIndex + limit
+  const paginatedArticles = articleResults.slice(articleStartIndex, articleEndIndex)
+  
+  const bookStartIndex = (page - 1) * limit
+  const bookEndIndex = bookStartIndex + limit
+  const paginatedBooks = bookResults.slice(bookStartIndex, bookEndIndex)
   
   res.json({
     success: true,
     code: 0,
     data: {
-      rows: paginatedResults,
-      total: total,
-      page: page,
-      limit: limit,
-      hasMore: endIndex < total
+      articles: {
+        rows: paginatedArticles,
+        total: articleTotal,
+        hasMore: articleEndIndex < articleTotal
+      },
+      books: {
+        rows: paginatedBooks,
+        total: bookTotal,
+        hasMore: bookEndIndex < bookTotal
+      }
     }
   })
 })
