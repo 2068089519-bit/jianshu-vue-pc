@@ -137,9 +137,17 @@
     },
     methods: {
       search() {
-        this.tipsHistory.push({text:this.searchText})
+        if (!this.searchText || !this.searchText.trim()) {
+          Message.warning('请输入搜索关键词')
+          return
+        }
+        this.tipsHistory.unshift({text:this.searchText.trim()})
+        if (this.tipsHistory.length > 10) {
+          this.tipsHistory = this.tipsHistory.slice(0, 10)
+        }
         localStorage.setItem('TipsHistory',JSON.stringify(this.tipsHistory))
-        Message.success('后续搜索功能打算用Elasticsearch，还在持续迭代中......')
+        this.tips = false
+        this.$router.push({ path: '/search', query: { keyword: this.searchText.trim() }})
       },
       changeTips() {
         this.tips = true;
@@ -240,16 +248,39 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .write-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .write-btn:hover::before {
+    left: 100%;
   }
 
   .write-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(236, 97, 73, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 97, 73, 0.5);
     background: linear-gradient(135deg, #d94e36 0%, var(--primary-color) 100%);
   }
 
   .write-btn:active {
     transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(236, 97, 73, 0.35);
+  }
+
+  .write-btn i {
+    margin-right: 6px;
+    font-size: 16px;
   }
 
   .sign-up {
@@ -540,10 +571,27 @@
     margin: 0;
     height: 100%;
     border-radius: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
   }
 
   .userInfo:hover {
     background: var(--bg-light);
+  }
+
+  .userInfo .el-dropdown-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 20px;
+    transition: all var(--transition-fast);
+  }
+
+  .userInfo .el-dropdown-link:hover {
+    background: var(--primary-light);
   }
 
   .nav>li>a:hover {
@@ -565,11 +613,32 @@
     width: 36px;
     border-radius: 50%;
     transition: all var(--transition-normal);
+    position: relative;
+    z-index: 1;
   }
 
   .userInfo:hover img {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px var(--primary-light);
+    box-shadow: 0 0 0 3px var(--primary-light);
+    transform: scale(1.05);
+  }
+
+  .userInfo .el-dropdown-link {
+    position: relative;
+  }
+
+  .userInfo .el-dropdown-link::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    background: #52c41a;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
   }
 
   .orange {
