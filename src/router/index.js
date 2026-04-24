@@ -17,27 +17,39 @@ const router = new Router({
     {
       path: '/',
       name:'home',
-      component:Home
+      component:Home,
+      meta:{
+        requireAuth: true
+      }
     },
     {
       path:'/download',
       name:'download',
-      component:Download
+      component:Download,
+      meta:{
+        requireAuth: true
+      }
     },
     {
       path:'/signIn',
-      component:SignIn
+      component:SignIn,
+      meta:{
+        requireAuth: false
+      }
     },
     {
       path:'/signUp',
       name:'signUp',
-      component:SignUp
+      component:SignUp,
+      meta:{
+        requireAuth: false
+      }
     },
     {
       path:'/articleWrite',
       name:'articleWrite',
       meta:{
-        requireAuth: false
+        requireAuth: true
       },
       component:ArticleWrite
     },
@@ -45,19 +57,25 @@ const router = new Router({
       path:'/articleHistory',
       name:'articleHistory',
       meta:{
-        requireAuth: false
+        requireAuth: true
       },
       component:ArticleHistory
     },
     {
       path:'/articleDetail',
       name:'articleDetail',
-      component:ArticleDetail
+      component:ArticleDetail,
+      meta:{
+        requireAuth: true
+      }
     },
     {
       path:'/author',
       name:'author',
-      component:Author
+      component:Author,
+      meta:{
+        requireAuth: true
+      }
     }
   ]
 })
