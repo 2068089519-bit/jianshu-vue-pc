@@ -4,8 +4,8 @@
       <div class="search-header">
         <h2 class="search-title">
           <span class="search-keyword">{{ searchKeyword }}</span>
-          <span class="search-result-count" v-if="total > 0">共找到 {{ total }} 篇相关文章</span>
-          <span class="search-result-count" v-else>未找到相关文章</span>
+          <span class="search-result-count" v-if="totalResults > 0">共找到 {{ totalResults }} 条相关内容</span>
+          <span class="search-result-count" v-else>未找到相关内容</span>
         </h2>
       </div>
       
@@ -14,7 +14,7 @@
         <span>正在搜索中...</span>
       </div>
       
-      <div class="search-no-result" v-if="!loading && searchResults.length === 0 && hasSearched">
+      <div class="search-no-result" v-if="!loading && totalResults === 0 && hasSearched">
         <div class="no-result-icon">
           <i class="el-icon-search"></i>
         </div>
@@ -22,9 +22,40 @@
         <p class="no-result-hint">换个关键词试试吧</p>
       </div>
       
-      <div class="search-results" v-if="!loading && searchResults.length > 0">
+      <div class="search-books-section" v-if="!loading && bookResults.length > 0">
+        <div class="section-header">
+          <span class="section-title">相关书籍</span>
+          <span class="section-count">共 {{ bookTotal }} 本</span>
+        </div>
+        <div class="book-list">
+          <div class="book-card" v-for="book in bookResults" :key="book.id">
+            <img :src="book.cover" :alt="book.title" class="book-card-image">
+            <div class="book-card-content">
+              <div class="book-card-title" v-html="highlightText(book.title, searchKeyword)"></div>
+              <div class="book-card-author" v-html="highlightText(book.author, searchKeyword)"></div>
+              <div class="book-card-meta">
+                <span class="book-card-rating">★ {{book.rating}}</span>
+                <span>{{book.views}} 阅读</span>
+              </div>
+              <div class="book-card-description" v-html="highlightText(book.description, searchKeyword)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="load-more" v-if="bookHasMore">
+          <el-button type="text" @click="loadMoreBooks" :loading="loadingMoreBooks">
+            <span v-if="!loadingMoreBooks">加载更多书籍</span>
+            <span v-else>加载中...</span>
+          </el-button>
+        </div>
+      </div>
+      
+      <div class="search-articles-section" v-if="!loading && articleResults.length > 0">
+        <div class="section-header">
+          <span class="section-title">相关文章</span>
+          <span class="section-count">共 {{ articleTotal }} 篇</span>
+        </div>
         <ul class="note-list">
-          <li class="have-img" v-for="item in searchResults" :key="item.id">
+          <li class="have-img" v-for="item in articleResults" :key="item.id">
             <a @click.prevent class="wrap-img" v-if="item.images && item.images.length > 0">
               <img :src="item.images[0]" alt="" class="img-blur-done">
             </a>
@@ -47,9 +78,9 @@
           </li>
         </ul>
         
-        <div class="load-more" v-if="hasMore">
-          <el-button type="text" @click="loadMore" :loading="loadingMore">
-            <span v-if="!loadingMore">加载更多</span>
+        <div class="load-more" v-if="articleHasMore">
+          <el-button type="text" @click="loadMoreArticles" :loading="loadingMoreArticles">
+            <span v-if="!loadingMoreArticles">加载更多文章</span>
             <span v-else>加载中...</span>
           </el-button>
         </div>
@@ -64,14 +95,24 @@ export default {
   data() {
     return {
       searchKeyword: '',
-      searchResults: [],
       loading: false,
-      loadingMore: false,
       hasSearched: false,
-      total: 0,
-      page: 1,
       limit: 10,
-      hasMore: false
+      articleResults: [],
+      articleTotal: 0,
+      articlePage: 1,
+      articleHasMore: false,
+      loadingMoreArticles: false,
+      bookResults: [],
+      bookTotal: 0,
+      bookPage: 1,
+      bookHasMore: false,
+      loadingMoreBooks: false
+    }
+  },
+  computed: {
+    totalResults() {
+      return this.articleTotal + this.bookTotal
     }
   },
   created() {
@@ -84,8 +125,10 @@ export default {
     '$route'(to, from) {
       if (to.query.keyword) {
         this.searchKeyword = to.query.keyword
-        this.page = 1
-        this.searchResults = []
+        this.articlePage = 1
+        this.bookPage = 1
+        this.articleResults = []
+        this.bookResults = []
         this.doSearch()
       }
     }
@@ -102,46 +145,74 @@ export default {
       this.$axios.get('/search', {
         params: {
           keyword: this.searchKeyword,
-          page: this.page,
+          page: 1,
           limit: this.limit
         }
       }).then(res => {
         this.loading = false
         if (res && res.success && res.data) {
-          if (this.page === 1) {
-            this.searchResults = res.data.rows || []
-          } else {
-            this.searchResults = [...this.searchResults, ...(res.data.rows || [])]
-          }
-          this.total = res.data.total || 0
-          this.hasMore = res.data.hasMore || false
+          const articles = res.data.articles || { rows: [], total: 0, hasMore: false }
+          const books = res.data.books || { rows: [], total: 0, hasMore: false }
+          
+          this.articleResults = articles.rows || []
+          this.articleTotal = articles.total || 0
+          this.articleHasMore = articles.hasMore || false
+          this.articlePage = 1
+          
+          this.bookResults = books.rows || []
+          this.bookTotal = books.total || 0
+          this.bookHasMore = books.hasMore || false
+          this.bookPage = 1
         }
       }).catch(err => {
         this.loading = false
         console.error('搜索失败:', err)
-        this.searchResults = []
-        this.total = 0
+        this.articleResults = []
+        this.bookResults = []
+        this.articleTotal = 0
+        this.bookTotal = 0
       })
     },
-    loadMore() {
-      this.loadingMore = true
-      this.page++
+    loadMoreArticles() {
+      this.loadingMoreArticles = true
+      this.articlePage++
       
       this.$axios.get('/search', {
         params: {
           keyword: this.searchKeyword,
-          page: this.page,
+          page: this.articlePage,
           limit: this.limit
         }
       }).then(res => {
-        this.loadingMore = false
-        if (res && res.success && res.data) {
-          this.searchResults = [...this.searchResults, ...(res.data.rows || [])]
-          this.hasMore = res.data.hasMore || false
+        this.loadingMoreArticles = false
+        if (res && res.success && res.data && res.data.articles) {
+          this.articleResults = [...this.articleResults, ...(res.data.articles.rows || [])]
+          this.articleHasMore = res.data.articles.hasMore || false
         }
       }).catch(err => {
-        this.loadingMore = false
-        console.error('加载更多失败:', err)
+        this.loadingMoreArticles = false
+        console.error('加载更多文章失败:', err)
+      })
+    },
+    loadMoreBooks() {
+      this.loadingMoreBooks = true
+      this.bookPage++
+      
+      this.$axios.get('/search', {
+        params: {
+          keyword: this.searchKeyword,
+          page: this.bookPage,
+          limit: this.limit
+        }
+      }).then(res => {
+        this.loadingMoreBooks = false
+        if (res && res.success && res.data && res.data.books) {
+          this.bookResults = [...this.bookResults, ...(res.data.books.rows || [])]
+          this.bookHasMore = res.data.books.hasMore || false
+        }
+      }).catch(err => {
+        this.loadingMoreBooks = false
+        console.error('加载更多书籍失败:', err)
       })
     },
     highlightText(text, keyword) {
@@ -284,11 +355,136 @@ export default {
   margin: 0;
 }
 
-.search-results {
+.search-books-section,
+.search-articles-section {
   background: #ffffff;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   padding: 24px;
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: var(--primary-color);
+  border-radius: 2px;
+}
+
+.section-count {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-left: 12px;
+}
+
+.book-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.book-card {
+  width: calc(33.333% - 14px);
+  min-width: 180px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-color);
+}
+
+.book-card-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.book-card:hover .book-card-image {
+  transform: scale(1.05);
+}
+
+.book-card-content {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--transition-fast);
+}
+
+.book-card:hover .book-card-title {
+  color: var(--primary-color);
+}
+
+.book-card-author {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.book-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.book-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffa800;
+  font-weight: 500;
+}
+
+.book-card-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
 }
 
 .note-list {
