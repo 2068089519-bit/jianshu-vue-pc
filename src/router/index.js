@@ -9,6 +9,8 @@ const ArticleWrite = (resolve)=> require(['../pages/article/articleWrite.vue'],r
 const ArticleHistory = (resolve)=> require(['../pages/article/articleHistory.vue'],resolve);
 const Download = (resolve)=> require([ '../pages/download'],resolve);
 const Author = (resolve)=> require(['../pages/author'],resolve);
+const Search = (resolve)=> require(['../pages/search'],resolve);
+const HotTopics = (resolve)=> require(['../pages/hotTopics'],resolve);
 
 Vue.use(Router);
 
@@ -73,6 +75,22 @@ const router = new Router({
       path:'/author',
       name:'author',
       component:Author,
+      meta:{
+        requireAuth: true
+      }
+    },
+    {
+      path:'/search',
+      name:'search',
+      component:Search,
+      meta:{
+        requireAuth: true
+      }
+    },
+    {
+      path:'/hotTopics',
+      name:'hotTopics',
+      component:HotTopics,
       meta:{
         requireAuth: true
       }

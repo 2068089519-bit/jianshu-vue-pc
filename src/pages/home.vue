@@ -18,15 +18,18 @@
         <a class="hot" @click="viewMore(hot.name)" v-for="hot in hots">
           <img :src="hot.src" alt=""><span class="name" v-text="hot.name"></span>
         </a>
-        <a href="#" class="more-hot">更多热门主题<i class="iconfont ic-link"></i></a>
+        <a class="more-hot" @click="goToHotTopics">更多热门主题<i class="iconfont ic-link"></i></a>
       </div>
       <div class="book-section">
         <div class="book-section-header">
           <span class="book-section-title">精选书籍</span>
-          <span class="book-section-more">查看更多 ></span>
+          <span class="book-section-more" @click="toggleBooks" :class="{ expanded: showAllBooks }">
+            <span v-if="!showAllBooks">查看更多 ></span>
+            <span v-else>收起 <i class="el-icon-arrow-up"></i></span>
+          </span>
         </div>
-        <div class="book-list">
-          <div class="book-card" v-for="book in bookList" :key="book.id">
+        <div class="book-list" :class="{ 'book-list-expanded': showAllBooks }">
+          <div class="book-card" v-for="book in displayedBooks" :key="book.id">
             <img :src="book.cover" :alt="book.title" class="book-card-image">
             <div class="book-card-content">
               <div class="book-card-title">{{book.title}}</div>
@@ -108,6 +111,7 @@
         },
         moreButton: true,
         moreButtonLoading: false,
+        showAllBooks: false,
         bookList: [
           {
             id: 1,
@@ -156,8 +160,64 @@
             rating: '8.6',
             views: '15.1万',
             cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20novel%20book%20cover%2C%20Miracles%20of%20the%20Namiya%20General%20Store%20style%2C%20cozy%20grocery%20store%20at%20night%2C%20warm%20lighting%2C%20heartwarming%20vibe&image_size=portrait_4_3'
+          },
+          {
+            id: 7,
+            title: '红楼梦',
+            author: '曹雪芹',
+            rating: '9.6',
+            views: '25.3万',
+            cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chinese%20classic%20novel%20Dream%20of%20the%20Red%20Chamber%20book%20cover%2C%20traditional%20Chinese%20art%20style%2C%20elegant%20peach%20blossom%20design&image_size=portrait_4_3'
+          },
+          {
+            id: 8,
+            title: '白夜行',
+            author: '东野圭吾',
+            rating: '9.2',
+            views: '20.8万',
+            cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20mystery%20novel%20Journey%20Under%20the%20Midnight%20Sun%20book%20cover%2C%20dark%20mysterious%20atmosphere%2C%20moonlight%20shadow%20design&image_size=portrait_4_3'
+          },
+          {
+            id: 9,
+            title: '嫌疑人X的献身',
+            author: '东野圭吾',
+            rating: '9.0',
+            views: '18.5万',
+            cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20mystery%20novel%20The%20Devotion%20of%20Suspect%20X%20book%20cover%2C%20mathematical%20equation%20theme%2C%20dramatic%20mystery%20aesthetic&image_size=portrait_4_3'
+          },
+          {
+            id: 10,
+            title: '挪威的森林',
+            author: '村上春树',
+            rating: '8.8',
+            views: '16.2万',
+            cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Japanese%20literary%20novel%20Norwegian%20Wood%20book%20cover%2C%20romantic%20melancholic%20style%2C%20forest%20green%20tones%2C%20nostalgic%20aesthetic&image_size=portrait_4_3'
+          },
+          {
+            id: 11,
+            title: '追风筝的人',
+            author: '卡勒德·胡赛尼',
+            rating: '8.9',
+            views: '14.7万',
+            cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=The%20Kite%20Runner%20book%20cover%2C%20Afghanistan%20sky%20with%20flying%20kites%2C%20warm%20sunset%20colors%2C%20emotional%20dramatic%20style&image_size=portrait_4_3'
+          },
+          {
+            id: 12,
+            title: '小王子',
+            author: '圣埃克苏佩里',
+            rating: '9.0',
+            views: '22.1万',
+            cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=The%20Little%20Prince%20book%20cover%2C%20whimsical%20children%27s%20literature%20style%2C%20stars%20and%20planets%2C%20rose%20flower%2C%20soft%20pastel%20colors&image_size=portrait_4_3'
           }
         ]
+      }
+    },
+    computed: {
+      displayedBooks() {
+        if (this.showAllBooks) {
+          return this.bookList;
+        }
+        return this.bookList.slice(0, 6);
       }
     },
     mounted() {
@@ -207,6 +267,12 @@
       viewMore(theme) {
         this.$store.dispatch('confirmAuthor', theme);
         this.$router.push('/author');
+      },
+      goToHotTopics() {
+        this.$router.push('/hotTopics');
+      },
+      toggleBooks() {
+        this.showAllBooks = !this.showAllBooks;
       }
     },
     created() {
@@ -548,9 +614,19 @@
     color: var(--text-muted);
     transition: all var(--transition-fast);
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 16px;
   }
 
   .book-section-more:hover {
+    color: var(--primary-color);
+    background: var(--primary-light);
+  }
+
+  .book-section-more.expanded {
     color: var(--primary-color);
   }
 
@@ -559,6 +635,12 @@
     gap: 20px;
     overflow-x: auto;
     padding-bottom: 8px;
+    transition: all var(--transition-normal);
+  }
+
+  .book-list.book-list-expanded {
+    flex-wrap: wrap;
+    overflow-x: visible;
   }
 
   .book-list::-webkit-scrollbar {
