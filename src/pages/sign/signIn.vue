@@ -109,6 +109,7 @@ export default {
           })
           .catch(err => {
             console.log('err', err)
+            Message.error(err.msg || err.message || '登录失败，请检查账号密码是否正确')
           })
       }
     },
