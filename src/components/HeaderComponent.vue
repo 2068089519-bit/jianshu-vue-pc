@@ -74,14 +74,14 @@
                   <a href="javascript:;" @click="changeTips"><i class="iconfont ic-search-change" style="transform:rotate(0deg)"></i>换一批</a>
                 </div>
                 <ul class="search-trending-tag-wrap">
-                  <li v-for="info in tipsList"><a href="javascript:;">{{info.text}}</a></li>
+                  <li v-for="info in tipsList"><a href="javascript:;" @click="selectSearchText(info.text)">{{info.text}}</a></li>
                 </ul>
               </div>
               <ul class="search-trending-tag-wrap-history">
-                <li v-for="info in tipsHistory">
+                <li v-for="(info, index) in tipsHistory" @click="selectSearchText(info.text)">
                   <i class="el-icon-time"></i>
                   <span>{{info.text}}</span>
-                  <i class="el-icon-close"></i>
+                  <i class="el-icon-close" @click.stop="removeHistory(index)"></i>
                 </li>
               </ul>
             </div>
@@ -170,6 +170,14 @@
           this.tips = true
           el.style.width = '200px';
         }
+      },
+      selectSearchText(text) {
+        this.searchText = text;
+        this.search();
+      },
+      removeHistory(index) {
+        this.tipsHistory.splice(index, 1);
+        localStorage.setItem('TipsHistory', JSON.stringify(this.tipsHistory));
       }
     },
     watch: {
